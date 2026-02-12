@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Valentine's Day 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --crimson:     #8b0000;
+      --deep-rose:   #c0002e;
+      --blush:       #f7b8c4;
+      --gold:        #f0c070;
+      --gold-light:  #fde9b0;
+      --cream:       #fff8f0;
+      --shadow:      rgba(60,0,10,0.55);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      font-family: 'Cormorant Garamond', serif;
+      background: radial-gradient(ellipse at 30% 20%, #c0002e 0%, #7a0018 35%, #3d000c 70%, #1a0006 100%);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(20,0,5,0.6) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.8rem;
+      padding: 2.5rem 2rem 3rem;
+      max-width: 700px;
+      width: 94vw;
+      animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .date-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+      animation: fadeUp 1.4s 0.2s both;
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 8vw, 4rem);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--cream);
+      text-align: center;
+      line-height: 1.15;
+      text-shadow: 0 4px 24px var(--shadow), 0 1px 0 rgba(255,255,255,0.12);
+      animation: fadeUp 1.4s 0.35s both;
+    }
+
+    .title span {
+      color: var(--gold);
+      display: block;
+      font-style: normal;
+    }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 360px;
+      animation: fadeUp 1.4s 0.5s both;
+    }
+    .rule::before, .rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.6;
+    }
+    .rule-icon { color: var(--gold); font-size: 1.1rem; opacity: 0.8; }
+
+    /* ---------- HEART – NORMAL SIZE, SMALL UNCUT IMAGE ---------- */
+    .heart-wrap {
+      position: relative;
+      width: min(380px, 80vw);
+      height: min(380px, 80vw);
+      animation: fadeUp 1.4s 0.65s both;
+      margin: 0.5rem 0;
+    }
+
+    .heart-glow {
+      position: absolute;
+      inset: -18px;
+      background: radial-gradient(ellipse at 40% 35%, #ff6090, #c0002e 50%, #7a0018);
+      clip-path: url(#heartClip);
+      filter: blur(18px);
+      opacity: 0.65;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50%       { opacity: 0.85; transform: scale(1.04); }
+    }
+
+    .heart {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #ff4d70 0%, #d4002e 35%, #8b0000 100%);
+      clip-path: url(#heartClip);
+      box-shadow: 0 20px 60px rgba(180,0,30,0.5);
+      overflow: visible;        /* nothing gets cut */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 40% 28%, rgba(255,255,255,0.28) 0%, transparent 60%);
+      clip-path: url(#heartClip);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ★★★ SMALL IMAGE, COMPLETELY UNCUT – NO HEART CUTOUT, WHOLE PHOTO VISIBLE ★★★ */
+    .heart-photo {
+      width: 75% !important;        /* smaller image */
+      height: auto !important;      /* maintain aspect ratio */
+      max-width: 75% !important;
+      max-height: 75% !important;
+      object-fit: contain !important; /* ENSURES ENTIRE IMAGE IS VISIBLE */
+      object-position: center;
+      /* CRITICAL: NO CLIP PATH ON THE IMAGE ITSELF */
+      /* clip-path: none;  – explicitly removing clip path */
+      clip-path: none !important;
+      display: block;
+      z-index: 3;
+      border-radius: 8px;          /* soft corners, optional */
+    }
+
+    .heart-placeholder {
+      display: none;
+    }
+
+    /* ------- MESSAGE BOX ------- */
+    .message-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(240,192,112,0.3);
+      border-radius: 1.5rem;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      animation: fadeUp 1.4s 0.8s both;
+      backdrop-filter: blur(6px);
+    }
+
+    .message-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold-light);
+      margin-bottom: 0.9rem;
+    }
+
+    .message-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: rgba(255,248,240,0.9);
+      line-height: 1.8;
+    }
+
+    .message-text em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    /* ---------- GIF SLOT – EXACT WIDTH AS DUDU.GIF (AUTO) ---------- */
+    .gif-slot {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 1.2rem;
+      border: 2px solid rgba(240,192,112,0.28);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+      animation: fadeUp 1.4s 0.9s both;
+      padding: 0;
+      margin: 0 auto;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .gif-slot img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 1rem;
+      object-fit: contain;
+    }
+
+    /* hide all placeholders */
+    .gif-ph-icon, .gif-ph-label, .gif-ph-badge {
+      display: none !important;
+    }
+
+    .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      animation: fadeUp 1.4s 1s both;
+    }
+
+    /* Floating hearts */
+    .floaters {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .floater {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1rem;
+      animation: floatUp linear infinite;
+      opacity: 0;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg) scale(1);   opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(0.5); opacity: 0; }
+    }
+
+    .footer {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(240,192,112,0.45);
+      animation: fadeUp 1.4s 1.2s both;
+    }
+  </style>
+</head>
+<body>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+        <path d="
+          M 0.5,0.88
+          C 0.22,0.68 0.0,0.52 0.0,0.30
+          C 0.0,0.12 0.13,0.04 0.25,0.04
+          C 0.34,0.04 0.43,0.09 0.5,0.18
+          C 0.57,0.09 0.66,0.04 0.75,0.04
+          C 0.87,0.04 1.0,0.12 1.0,0.30
+          C 1.0,0.52 0.78,0.68 0.5,0.88 Z
+        "/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div class="floaters" id="floaters"></div>
+
+  <div class="card">
+
+    <div class="date-label">February 14 · Valentine's Day</div>
+
+
+
+    <div class="rule">
+      <span class="rule-icon">✦</span>
+    </div>
+
+    <!-- ███ HEART – NORMAL SIZE, SMALL IMAGE, NO CUTOUT, WHOLE PHOTO VISIBLE ███ -->
+    <div class="heart-wrap">
+      <div class="heart-glow"></div>
+      <div class="heart">
+        <!-- CRITICAL FIX: NO CLIP-PATH ON IMAGE, SO IT APPEARS COMPLETELY WHOLE INSIDE HEART -->
+        <img class="heart-photo" src="gato.png" alt="Valentine cat photo" id="heartImg"/>
+        <div class="heart-placeholder" id="heartPlaceholder" style="display:none;">
+          <span class="ph-icon">🌹</span>
+          <span class="ph-label">Your photo<br>goes here</span>
+          <span class="ph-badge">image</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="message-box">
+      <div class="message-title">HI, WIFEY</div>
+      <p class="message-text">
+        HAPPY VALENTINES DAY, MY LOVE<br>
+        <em>-FROM SEXY WIFEY</em>
+      </p>
+    </div>
+
+    <!-- ███ GIF SLOT – CONTAINER SHRINKS TO EXACT WIDTH OF DUDU.GIF ███ -->
+    <div class="gif-slot" id="gifSlot">
+      <img src="dudu.gif" alt="Cute valentine gif" id="gifImg"/>
+      <div class="gif-ph-icon">🖼️</div>
+      <div class="gif-ph-label">Your image or GIF<br>goes here</div>
+      <div class="gif-ph-badge">image · gif</div>
+    </div>
+
+    <div class="signature">♥♥♥♥♥♥♥</div>
+
+
+  </div>
+
+  <script>
+    // HEART IMAGE: SMALL, NO CLIP-PATH = ENTIRE PHOTO VISIBLE, NOT CUT BY HEART SHAPE
+    const heartImg = document.getElementById('heartImg');
+    if (heartImg && heartImg.src && heartImg.src !== window.location.href) {
+      heartImg.style.display = 'block';
+      heartImg.style.width = '45%';
+      heartImg.style.height = 'auto';
+      heartImg.style.maxWidth = '45%';
+      heartImg.style.maxHeight = '45%';
+      heartImg.style.objectFit = 'contain';
+      heartImg.style.clipPath = 'none';  // ABSOLUTELY NO CUTOUT
+    }
+
+    // GIF: ensure display
+    const gifImg = document.getElementById('gifImg');
+    if (gifImg && gifImg.src && gifImg.src !== window.location.href) {
+      gifImg.style.display = 'block';
+    }
+
+    // hide placeholders
+    const gifSlot = document.getElementById('gifSlot');
+    const placeholders = gifSlot.querySelectorAll('.gif-ph-icon, .gif-ph-label, .gif-ph-badge');
+    placeholders.forEach(el => el.style.display = 'none');
+
+    // floating hearts
+    const container = document.getElementById('floaters');
+    const symbols = ['♥','❤','💕','💗','💖','💝','✦','❀'];
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement('span');
+      el.className = 'floater';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      const size = 0.6 + Math.random() * 1.4;
+      const palette = ['rgba(255,160,160,0.55)','rgba(240,192,112,0.5)','rgba(255,100,120,0.4)','rgba(255,220,220,0.45)','rgba(200,80,100,0.4)'];
+      el.style.cssText = `
+        left: ${Math.random() * 100}%;
+        font-size: ${size}rem;
+        color: ${palette[Math.floor(Math.random() * palette.length)]};
+        animation-duration: ${6 + Math.random() * 12}s;
+        animation-delay: ${Math.random() * 12}s;
+      `;
+      container.appendChild(el);
+    }
+  </script>
+
+</body>
+</html>
